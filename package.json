@@ -1,0 +1,68 @@
+{
+  "name": "nimtd2",
+  "productName": "NimTD2",
+  "version": "1.0.1",
+  "description": "NimTD2 \u2014 customizable pseudo-isometric tower-defense game engine and editor.",
+  "author": "tattooinmtl",
+  "license": "MIT",
+  "homepage": "https://github.com/tattooinmtl/NimTD2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tattooinmtl/NimTD2.git"
+  },
+  "private": true,
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "set \"ELECTRON_RUN_AS_NODE=\" && electron .",
+    "editor": "set \"ELECTRON_RUN_AS_NODE=\" && electron . --editor",
+    "game": "set \"ELECTRON_RUN_AS_NODE=\" && electron . --game",
+    "pack:win": "electron-builder --win dir --x64",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^42.3.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.tattooinmtl.nimtd2",
+    "productName": "NimTD2",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "default.nimmaps",
+      "editor.html",
+      "electron-main.js",
+      "game.html",
+      "index.html",
+      "LICENSE",
+      "package.json",
+      "preload.js",
+      "js/**/*",
+      "maps/**/*",
+      "sounds/**/*",
+      "splash/**/*",
+      "logos/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "artifactName": "NimTD2-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NimTD2"
+    }
+  }
+}
