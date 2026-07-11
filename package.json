@@ -54,7 +54,7 @@
           ]
         }
       ],
-      "icon": "icon.png",
+      "icon": "icon.ico",
       "artifactName": "NimTD2-Setup-${version}-${arch}.${ext}"
     },
     "nsis": {
